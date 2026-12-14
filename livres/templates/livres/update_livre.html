@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Modifier {{ livre.titre }}{% endblock %}
+
+{% block content %}
+<h2>Modifier « {{ livre.titre }} »</h2>
+{% url 'detail_livre' livre.id as annuler %}
+{% include 'livres/_formulaire.html' with bouton="Enregistrer" annuler=annuler %}
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+
+{% block title %}Emprunter {{ livre.titre }}{% endblock %}
+
+{% block content %}
+<h2>Emprunter « {{ livre.titre }} »</h2>
+<p>Auteur : {{ livre.auteur }}</p>
+{% url 'detail_livre' livre.id as annuler %}
+{% include 'livres/_formulaire.html' with bouton="Confirmer l'emprunt" annuler=annuler %}
+{% endblock %}

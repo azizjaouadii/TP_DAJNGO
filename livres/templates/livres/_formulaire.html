@@ -1,0 +1,6 @@
+<form method="post" class="form">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn">{{ bouton }}</button>
+    <a class="btn btn-secondary" href="{{ annuler }}">Annuler</a>
+</form>

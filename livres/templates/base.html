@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Bibliothèque{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'styles.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="{% url 'liste_livres' %}">📚 Bibliothèque</a></h1>
+        <nav>
+            <a href="{% url 'liste_livres' %}">Livres disponibles</a>
+            <a href="{% url 'livres_non_disponibles' %}">Livres empruntés</a>
+            <a href="{% url 'ajouter_livre' %}">Ajouter un livre</a>
+            <a href="{% url 'admin:index' %}">Administration</a>
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>TP Django — Gestion de bibliothèque</p>
+    </footer>
+</body>
+</html>

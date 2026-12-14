@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ livre.titre }}{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>{{ livre.titre }}</h2>
+    <p><strong>Auteur :</strong> {{ livre.auteur }}</p>
+    <p><strong>Date de publication :</strong> {{ livre.date_publication|date:"d/m/Y" }}</p>
+    <p><strong>Statut :</strong>
+        {% if livre.disponible %}<span class="badge ok">Disponible</span>
+        {% else %}<span class="badge ko">Emprunté</span>{% endif %}
+    </p>
+    <p>
+        <a class="btn" href="{% url 'update_livre' livre.id %}">Modifier</a>
+        {% if livre.disponible %}
+            <a class="btn" href="{% url 'emprunter_livre' livre.id %}">Emprunter</a>
+        {% endif %}
+        <a class="btn btn-secondary" href="{% url 'liste_livres' %}">Retour</a>
+    </p>
+</div>
+
+<h3>Historique des emprunts</h3>
+{% if emprunts %}
+<ul>
+    {% for emprunt in emprunts %}
+    <li>{{ emprunt.nom_emprunteur }} — {{ emprunt.date_emprunt|date:"d/m/Y" }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p class="vide">Ce livre n'a jamais été emprunté.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block title %}Ajouter un livre{% endblock %}
+
+{% block content %}
+<h2>Ajouter un livre</h2>
+{% url 'liste_livres' as annuler %}
+{% include 'livres/_formulaire.html' with bouton="Ajouter" annuler=annuler %}
+{% endblock %}
